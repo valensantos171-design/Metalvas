@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>METAL.VAS</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0d0d0d;
+    color: white;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: #111;
+    border-bottom: 2px solid orange;
+}
+
+nav h1 {
+    color: orange;
+}
+
+nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(black, #1a1a1a);
+}
+
+.hero h2 {
+    font-size: 40px;
+}
+
+.hero p {
+    color: #aaa;
+}
+
+/* PRODUCTOS */
+.container {
+    padding: 30px;
+}
+
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.producto {
+    background: #1a1a1a;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.producto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px orange;
+}
+
+.producto img {
+    width: 100%;
+}
+
+.producto-info {
+    padding: 15px;
+}
+
+.precio {
+    color: orange;
+    font-size: 20px;
+}
+
+/* BOTONES */
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: orange;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* CARRITO */
+.carrito {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 320px;
+    height: 100%;
+    background: #111;
+    padding: 15px;
+    border-left: 2px solid orange;
+}
+
+.item {
+    border-bottom: 1px solid #333;
+    padding: 8px 0;
+}
+
+/* WHATSAPP */
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #25D366;
+    padding: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <h1>METAL.VAS</h1>
+    <div>
+        <a href="#">Inicio</a>
+        <a href="#">Productos</a>
+        <a href="#">Contacto</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h2>Herrería Profesional</h2>
+    <p>Trabajos a medida en hierro y metal</p>
+</section>
+
+<!-- PRODUCTOS -->
+<div class="container">
+    <h2>Productos</h2>
+
+    <div class="productos">
+
+        <div class="producto">
+            <img src="https://via.placeholder.com/300">
+            <div class="producto-info">
+                <h3>Parrilla</h3>
+                <p class="precio">$80000</p>
+                <button onclick="agregar('Parrilla',80000)">Agregar</button>
+            </div>
+        </div>
+
+        <div class="producto">
+            <img src="https://via.placeholder.com/300">
+            <div class="producto-info">
+                <h3>Portón</h3>
+                <p class="precio">$120000</p>
+                <button onclick="agregar('Portón',120000)">Agregar</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- CARRITO -->
+<div class="carrito">
+    <h2>Carrito</h2>
+    <div id="lista"></div>
+    <h3 id="total">Total: $0</h3>
+    <button onclick="comprar()">Comprar</button>
+</div>
+
+<!-- WHATSAPP -->
+<div class="whatsapp" onclick="comprar()">📲</div>
+
+<script>
+let carrito = [];
+
+function agregar(nombre, precio) {
+    carrito.push({nombre, precio});
+    actualizar();
+}
+
+function actualizar() {
+    let lista = document.getElementById("lista");
+    let total = 0;
+    lista.innerHTML = "";
+
+    carrito.forEach(item => {
+        lista.innerHTML += `<div class="item">${item.nombre} - $${item.precio}</div>`;
+        total += item.precio;
+    });
+
+    document.getElementById("total").innerText = "Total: $" + total;
+}
+
+function comprar() {
+    if (carrito.length === 0) {
+        alert("Carrito vacío");
+        return;
+    }
+
+    let mensaje = "Hola, quiero comprar:%0A";
+
+    carrito.forEach(item => {
+        mensaje += `- ${item.nombre} $${item.precio}%0A`;
+    });
+
+    window.open(`https://wa.me/549XXXXXXXXXX?text=${mensaje}`);
+}
+</script>
+
+</body>
+</html>
